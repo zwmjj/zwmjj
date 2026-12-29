@@ -1,106 +1,54 @@
-<h1 align="center">Quantitative Research &amp; Alpha Signal Discovery</h1>
-<p align="center">
-  <em>Multi-market systematic research · alternative-data NLP · production quant infrastructure</em>
-</p>
+# Kuan Ling
 
----
+Systematic quantitative researcher. I run a self-funded multi-asset book of
+fourteen strategies and publish the research method behind it, including the
+parts that did not work.
 
-## Headline result
+MFin (Quantitative Finance), University of Cambridge, Sep 2025 – Sep 2026
+(degree conferred January 2027). Previously three years of quantitative
+equity research at Wuyue Capital, Shenzhen: alpha signals, then transaction
+costs and execution.
 
-> **Combined three independent SEC-derived alpha signals** (10-K
-> Loughran-McDonald sentiment, 13F institutional flow, 8-K event
-> sentiment) **into a long-short factor with ICIR 0.80, t-stat 2.11,
-> and L/S Sharpe +0.75 over 84 months on the S&P 100 (2018-2025).
-> Outperforms every traditional price-based factor (mom12, mom1-rev,
-> lowvol) on the same window — all three of which had negative L/S
-> Sharpes, with low-vol losing 65% cumulative.**
+[Website](https://zwmjj.github.io) · [kling325@outlook.com](mailto:kling325@outlook.com)
 
-→ See [`alt-data-research`](https://github.com/zwmjj/alt-data-research)
-for the full research book, backtest, and 19 reference figures.
+## Start here
 
-## The 6-repo ecosystem
+**[kuant-research](https://github.com/zwmjj/kuant-research)**: fourteen
+studies on public data. Inputs are committed with the code, so every study
+re-runs offline, and a run fails if any metric moves by more than 1e-3.
 
-Everything below is MIT-licensed, open source, and reproducible from a
-fresh clone. Total ~55,000 lines of Python + TypeScript.
+- **[Optimisation can destroy capital at a positive Sharpe.](https://github.com/zwmjj/kuant-research/blob/main/research/07_optimization_diminishing/README.md)**
+  On a four-signal book, max-Sharpe weights had the best Sharpe (+0.25) with
+  a −16% CAGR and a −94% drawdown.
+- **[Momentum changes sign between the U.S. and China.](https://github.com/zwmjj/kuant-research/blob/main/research/11_cross_market_robustness/README.md)**
+  Twelve-month momentum scored −0.26 in the U.S. and +0.36 in China A-shares;
+  five-month mean reversion held in both. Separate studies cover
+  [A-share style indices](https://github.com/zwmjj/kuant-research/tree/main/research/10_cn_factors), including the CSI 300 and CSI 500, and
+  [Hong Kong large caps](https://github.com/zwmjj/kuant-research/tree/main/research/14_hk_factors).
 
-<table>
-<tr>
-  <th>Repo</th>
-  <th>What's in it</th>
-  <th>LOC</th>
-</tr>
-<tr>
-  <td><a href="https://github.com/zwmjj/alt-data-research"><strong>alt-data-research</strong></a> ⭐⭐</td>
-  <td>SEC NLP + 13F alt-data alpha — 8,613 filings, Loughran-McDonald scoring, walk-forward validation. <strong>Headline: combined factor ICIR 0.80, t = 2.11, Sharpe 0.75.</strong></td>
-  <td>~2.5k</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/zwmjj/kuant-research"><strong>kuant-research</strong></a> ⭐</td>
-  <td>14 reproducible empirical studies with committed <code>expected_output.json</code> and a reproducibility gate on every re-run. Covers execution-cost analysis, regime timing, optimization diminishing returns, cross-market robustness, industry rotation, A-share factors, HK equities, and 7 more.</td>
-  <td>~3k</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/zwmjj/kuant-core"><strong>kuant-core</strong></a> ⭐</td>
-  <td>Production quantitative research library. Event-driven backtester, 28+ factor library (momentum, value, quality, vol, interaction, orthogonalization, A-share), 5 cost models, walk-forward CV with Deflated Sharpe Ratio, Fama-French 5 attribution with Newey-West, portfolio optimization, risk toolkit, multi-market (CRSP + Compustat + akshare + baostock).</td>
-  <td>~20k</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/zwmjj/kuant-strategies"><strong>kuant-strategies</strong></a></td>
-  <td>25 quantitative trading strategies built on <code>kuant-core</code>. Covers momentum, mean-reversion, cross-asset, crypto, options, ML (LightGBM / XGBoost / TimesFM), and alternative data.</td>
-  <td>~17k</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/zwmjj/kuant-api"><strong>kuant-api</strong></a></td>
-  <td>FastAPI research backend. 20 routers covering backtesting, factor research, strategy runs, risk analytics, SOP audit, in-browser Monaco code IDE, multi-agent system control, real-time WebSocket push. JWT auth, env-var secret store, no hardcoded credentials.</td>
-  <td>~5k</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/zwmjj/kuant-web"><strong>kuant-web</strong></a></td>
-  <td>Next.js 16 + Tailwind + Recharts research dashboard. 20 panels for interactive factor research, backtester with instant charts, live monitoring, multi-agent control, audit dashboard, research report viewer, and a Monaco-based strategy IDE.</td>
-  <td>~7k</td>
-</tr>
-</table>
+## Signal research
 
-## What each repo demonstrates
+| Repository | Question | What I found |
+|---|---|---|
+| [alt-data-research](https://github.com/zwmjj/alt-data-research) | Do SEC filings and 13F holdings carry alpha? | In-sample ICIR of 0.80, but the component signs were fitted on the same sample. No claim of significance. |
+| [funding-rate-arb](https://github.com/zwmjj/funding-rate-arb) | Does crypto funding carry survive fees? | 9–11% a year gross of capital cost over 2020–2026. No trade triggered from January 2025 to April 2026, when the data ends. |
+| [ofi-signal-research](https://github.com/zwmjj/ofi-signal-research) | Does order-flow imbalance predict minute returns? | The best variant turned out to contain no volume information. The volume-based ones showed almost nothing. |
 
-| Repo | Capability signal |
+## Code
+
+| Repository | Contents |
 |---|---|
-| `alt-data-research`  | NLP + alternative data, statistical rigor, honest negative findings |
-| `kuant-research`    | Reproducibility discipline, research-publishing mindset |
-| `kuant-core`        | Library engineering, clean public API, multi-market data plumbing |
-| `kuant-strategies`  | Breadth — 25 strategies × 7 categories × 4 asset classes |
-| `kuant-api`         | Production backend, secrets hygiene, REST + WebSocket |
-| `kuant-web`         | Full-stack depth, Next.js 16, Recharts, dark mode UI |
+| [kuant-core](https://github.com/zwmjj/kuant-core) | Python library for US equities and China A-shares: event-driven backtester, factors, cost models, walk-forward validation, risk |
+| [kuant-strategies](https://github.com/zwmjj/kuant-strategies) | Strategy modules built on kuant-core |
+| [kuant-api](https://github.com/zwmjj/kuant-api) | FastAPI research backend |
+| [kuant-web](https://github.com/zwmjj/kuant-web) | Next.js research dashboard; some panels use simulated data and say so |
 
-## Current work
+## Corrections
 
-- **Paper trading** a 17-strategy cross-asset book on Alpaca, rebalanced
-  daily via GitHub Actions with RTH guards, spread gating, and
-  marketable-limit IOC orders
-- **Alt-data factor** (alt-data-research) recently integrated into the
-  paper book at 17% weight after passing 9/10 Phase 1-4 SOP audit
-  gates + a walk-forward validation showing +0.18 Sharpe lift vs
-  baseline (2.106 → 2.286)
+In August 2026 I audited these repositories and found errors in my own
+published results, including a look-ahead and a data join that dropped 44% of
+its rows. The [fixes and the numbers they moved](https://github.com/zwmjj/kuant-research#2026-08-methodology-audit--published-figures-moved)
+are documented in each repository.
 
-## Stack
-
-**Research** — Python 3.13, numpy, pandas, scipy, statsmodels,
-scikit-learn, pysentiment2 (Loughran-McDonald), transformers
-(FinBERT), matplotlib, quantstats
-
-**Data** — WRDS (CRSP + Compustat), SEC EDGAR, Kenneth French data
-library, akshare (A-share), baostock (A-share monthly), yfinance,
-FRED (pandas-datareader), Alpaca
-
-**Backend** — FastAPI, Pydantic v2, SQLAlchemy, WebSockets, JWT
-
-**Frontend** — Next.js 16 (App Router, Turbopack), TypeScript strict,
-Tailwind CSS, Recharts, Monaco Editor
-
-**Execution** — Alpaca paper trading, GitHub Actions cron, python-docx
-/ reportlab for research reports
-
----
-
-*Targeting quantitative researcher / quant developer roles at
-systematic hedge funds. London primary.*
+Performance figures in these repositories are simulated or paper-traded.
+Live results are not published.
